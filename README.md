@@ -19,6 +19,10 @@ UTM-метки. Заявки принимает n8n. Он проверяет д�
 
 Адрес панели менеджера для управления заявками: https://89-169-157-9.sslip.io/manager/
 
+## Сайт фитнес-клуба
+
+https://maxis1989.github.io/ai-automation-project-456/
+
 ---
 
 <details>
