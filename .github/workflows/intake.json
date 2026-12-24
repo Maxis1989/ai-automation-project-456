@@ -1,0 +1,317 @@
+{
+  "name": "Приём заявки",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -240,
+        16
+      ],
+      "id": "92596e63-ca6f-432b-8564-9bd9773e2e2a",
+      "name": "Webhook",
+      "webhookId": "3177cf29-9053-4c87-985f-b0d98edf3269"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body ?? {};\n\nconst name = String(body.name ?? \"\").trim();\nconst phone = String(body.phone ?? \"\").trim();\n\nconst errors = [];\n\nif (!name) {\n  errors.push(\"name\");\n}\n\nif (phone.replace(/\\D/g, \"\").length < 10) {\n  errors.push(\"phone\");\n}\n\nreturn [{\n  json: {\n    valid: errors.length === 0,\n    errors: errors,\n    name: name,\n    phone: phone,\n    comment: String(body.comment ?? \"\"),\n    utm_source: String(body.utm_source ?? \"\"),\n    utm_medium: String(body.utm_medium ?? \"\"),\n    utm_campaign: String(body.utm_campaign ?? \"\"),\n    client_id: String(body.client_id ?? \"\"),\n    created_at: new Date().toISOString()\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -80,
+        32
+      ],
+      "id": "1e293c1c-e8ea-4edb-9864-01390c580aa7",
+      "name": "Проверка заявки"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "0cf545d6-96a2-4d9e-a3d1-c908af1590b8",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        80,
+        32
+      ],
+      "id": "978c9a77-b227-4971-8d73-cba08ee15caf",
+      "name": "Заявка корректна?"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "X6zCClSxSLaZqf38",
+          "mode": "list",
+          "cachedResultName": "Заявки",
+          "cachedResultUrl": "/projects/Krkb8Hq86dGdMqlx/datatables/X6zCClSxSLaZqf38"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $json.name }}",
+            "phone": "={{ $json.phone }}",
+            "comment": "={{ $json.comment }}",
+            "utm_source": "={{ $json.utm_source }}",
+            "utm_medium": "={{ $json.utm_medium }}",
+            "utm_campaign": "={{ $json.utm_campaign }}",
+            "client_id": "={{ $json.client_id }}",
+            "created_at": "={{ $json.created_at }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "comment",
+              "displayName": "comment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "utm_source",
+              "displayName": "utm_source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "utm_medium",
+              "displayName": "utm_medium",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "utm_campaign",
+              "displayName": "utm_campaign",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "client_id",
+              "displayName": "client_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "reminded_at",
+              "displayName": "reminded_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        304,
+        -64
+      ],
+      "id": "90396b7a-a6d8-46b8-b17f-631c85df8435",
+      "name": "Записать заявку"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"ok\": true}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        528,
+        -64
+      ],
+      "id": "905c309a-25e6-4307-990b-b0c81f084f68",
+      "name": "Заявка принята"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ errors: $json.errors }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        304,
+        128
+      ],
+      "id": "8a7975a7-b600-4702-9f12-f5a667601939",
+      "name": "Ошибка валидации"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Проверка заявки",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Проверка заявки": {
+      "main": [
+        [
+          {
+            "node": "Заявка корректна?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Заявка корректна?": {
+      "main": [
+        [
+          {
+            "node": "Записать заявку",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ошибка валидации",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Записать заявку": {
+      "main": [
+        [
+          {
+            "node": "Заявка принята",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7c0e2a05-6ddf-4024-8efc-aa3bb190101d",
+  "meta": {
+    "instanceId": "060a70ccdd8d7d4820fe1019fb9091826f27c3c04207e7e23d5a7a98c46b31bf"
+  },
+  "nodeGroups": [],
+  "id": "SSkOPsT6veEjRwzP",
+  "tags": []
+}
