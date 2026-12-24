@@ -6,7 +6,9 @@
         "httpMethod": "POST",
         "path": "lead",
         "responseMode": "responseNode",
-        "options": {}
+        "options": {
+          "allowedOrigins": "https://maxis1989.github.io"
+        }
       },
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
@@ -307,7 +309,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "7c0e2a05-6ddf-4024-8efc-aa3bb190101d",
+  "versionId": "0aa4a94e-05a5-4bd5-9270-72db68f0a8d7",
   "meta": {
     "instanceId": "060a70ccdd8d7d4820fe1019fb9091826f27c3c04207e7e23d5a7a98c46b31bf"
   },
